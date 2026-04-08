@@ -14,6 +14,7 @@ const longBreakTab = document.getElementById("longBreakTab");
 
 const modeLabel = document.getElementById("modeLabel");
 const timerDisplay = document.getElementById("timerDisplay");
+const appRoot = document.getElementById("appRoot");
 
 const requiredElements = [
   startBtn,
@@ -25,6 +26,7 @@ const requiredElements = [
   longBreakTab,
   modeLabel,
   timerDisplay,
+  appRoot,
 ];
 
 if (requiredElements.some((el) => !el)) {
@@ -73,6 +75,7 @@ function setButtons() {
   startBtn.textContent = isRunning ? "pause" : "start";
   startBtn.setAttribute("aria-label", isRunning ? "Pause timer" : "Start timer");
   pauseBtn.disabled = !isRunning;
+  appRoot.classList.toggle("running", isRunning);
 }
 
 function tick() {
