@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero" aria-hidden="true">
+        <div class="sun"></div>
+      </section>
+
+      <header class="titleBlock">
+        <h1>focus time</h1>
+        <p class="subtitle">you've got this ♪</p>
+      </header>
+
+      <nav class="modeTabs" aria-label="Timer modes">
+        <span id="pomodoroTab" class="tab active" role="button" tabindex="0">pomodoro</span>
+        <span id="shortBreakTab" class="tab" role="button" tabindex="0">short<br />break</span>
+        <span id="longBreakTab" class="tab" role="button" tabindex="0">long<br />break</span>
+      </nav>
+
+      <div class="status" aria-live="polite">
+        <div id="modeLabel" class="mode srOnly">WORK</div>
+
+        <div class="timerRing">
+          <svg class="timerRingSvg" viewBox="0 0 220 220" role="img" aria-label="Sketchy timer ring">
+            <path
+              class="ring ringBack"
+              d="M110 16
+                 C72 16, 40 34, 28 70
+                 C16 106, 22 148, 52 174
+                 C82 200, 126 204, 160 186
+                 C194 168, 206 132, 198 96
+                 C190 60, 158 16, 110 16 Z"
+            />
+            <path
+              class="ring ringFront"
+              d="M110 18
+                 C76 18, 44 36, 32 72
+                 C20 108, 26 146, 56 170
+                 C86 194, 126 202, 158 182
+                 C190 162, 202 128, 194 94
+                 C186 60, 156 18, 110 18 Z"
+            />
+          </svg>
+          <div id="timerDisplay" class="time">25:00</div>
+        </div>
+        <p class="sessionText">session 2 of 4</p>
+      </div>
+
+      <div class="controls">
+        <button id="pauseBtn" class="iconBtn" type="button" disabled aria-label="Pause">
+          <span class="bar">|</span><span class="arrow">◀</span>
+        </button>
+        <div class="centerControls">
+          <button id="startBtn" class="primaryBtn" type="button">start</button>
+          <button id="resetBtn" class="secondaryBtn" type="button" aria-label="Reset timer">reset</button>
+        </div>
+        <button id="nextBtn" class="iconBtn rightArrowBtn" type="button" aria-label="Next session">
+          <span class="arrow">▶</span><span class="bar">|</span>
+        </button>
+      </div>
+
+      <div class="dots" aria-hidden="true">
+        <span class="dot active"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <footer class="footerNote">
+        <span class="cup" aria-hidden="true">☕</span>
+      </footer>
+    </main>
+
+    <script src="timer.js?v=2" defer></script>
+  </body>
+</html>
