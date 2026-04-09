@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="phone-shell" aria-label="Habit tracker app">
+        <section class="habby-card" aria-live="polite">
+          <div class="habby-top-row">
+            <p id="habbyName" class="habby-name">Habby the egg</p>
+            <p id="habbyLevel" class="habby-level-chip">Egg - Level 0</p>
+          </div>
+          <div id="habbySvg" class="habby-viewport"></div>
+          <div class="habby-xp-row">
+            <p class="habby-xp-label">XP</p>
+            <div class="habby-xp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+              <div id="habbyXpFill" class="habby-xp-fill"></div>
+            </div>
+            <p id="habbyXpText" class="habby-xp-text">0 / 30</p>
+          </div>
+          <div class="habby-stats">
+            <div class="habby-stat">
+              <div class="habby-mini-track"><div id="happinessFill" class="habby-mini-fill happiness"></div></div>
+              <p>Happiness</p>
+            </div>
+            <div class="habby-stat">
+              <div class="habby-mini-track"><div id="energyFill" class="habby-mini-fill energy"></div></div>
+              <p>Energy</p>
+            </div>
+            <div class="habby-stat">
+              <div class="habby-mini-track"><div id="healthFill" class="habby-mini-fill health"></div></div>
+              <p>Health</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="today-section">
+          <div class="today-header-row">
+            <h2>TODAY</h2>
+            <p id="todayDateLabel" class="today-date-subtext"></p>
+          </div>
+          <ul id="habitList" class="habit-list" aria-label="Habits for today"></ul>
+        </section>
+
+        <section class="add-habit-wrap">
+          <button id="addHabitBtn" class="add-habit-btn" type="button">+ Add habit</button>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Bottom navigation">
+          <button class="tab active" type="button">
+            <span class="tab-icon">◻</span>
+            <span class="tab-label">Today</span>
+            <span class="tab-dot"></span>
+          </button>
+          <button class="tab" type="button">
+            <span class="tab-icon">▦</span>
+            <span class="tab-label">Habits</span>
+          </button>
+          <button class="tab" type="button">
+            <span class="tab-icon">⌁</span>
+            <span class="tab-label">Stats</span>
+          </button>
+          <button class="tab" type="button">
+            <span class="tab-icon">◌</span>
+            <span class="tab-label">Profile</span>
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,384 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #ecece8;
+  color: #0b1e32;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.phone-shell {
+  width: min(360px, 100%);
+  min-height: 100vh;
+  height: 100vh;
+  background: #f4f4f5;
+  border: 12px solid #1e1e3f;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(17, 21, 35, 0.24);
+  display: flex;
+  flex-direction: column;
+}
+
+.habby-card {
+  margin: 12px 22px 0;
+  border-radius: 16px;
+  border: 1px solid #d8dae2;
+  background: #f1f1f3;
+  padding: 12px;
+}
+
+.habby-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.habby-name {
+  margin: 0;
+  font-size: 27px;
+  color: #4f46bb;
+  font-weight: 700;
+}
+
+.habby-level-chip {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5f56cb;
+  background: #e4e2f5;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.habby-viewport {
+  margin-top: 8px;
+  min-height: 115px;
+  display: grid;
+  place-items: center;
+}
+
+.habby-svg {
+  width: 86px;
+  height: 86px;
+}
+
+.habby-xp-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.habby-xp-label {
+  margin: 0;
+  color: #8f95a0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.habby-xp-track {
+  height: 6px;
+  border-radius: 99px;
+  background: #dcdde0;
+  overflow: hidden;
+}
+
+.habby-xp-fill {
+  height: 100%;
+  width: 0%;
+  background: #5a4ec8;
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.habby-xp-text {
+  margin: 0;
+  color: #5a4ec8;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.habby-stats {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.habby-stat {
+  flex: 1;
+}
+
+.habby-mini-track {
+  height: 5px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #d7d8da;
+}
+
+.habby-mini-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.habby-mini-fill.happiness {
+  background: #27a97c;
+}
+
+.habby-mini-fill.energy {
+  background: #5a4ec8;
+}
+
+.habby-mini-fill.health {
+  background: #d7623a;
+}
+
+.habby-stat p {
+  margin: 4px 0 0;
+  color: #9aa0a9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.today-section {
+  margin: 18px 22px 0;
+}
+
+.today-section h2 {
+  margin: 0;
+  color: #8b8f98;
+  font-size: 31px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+
+.today-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 10px;
+}
+
+.today-date-subtext {
+  margin: 0;
+  color: #a0a5ad;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.habit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid #d8d8d8;
+}
+
+.habit-item.done {
+  background: #deefe8;
+  border-color: #8fd8c4;
+}
+
+.habit-item.todo {
+  background: #efefef;
+  border-color: #d8d8d8;
+}
+
+.habit-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.check-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #cbcbcb;
+  background: #f5f5f5;
+  color: transparent;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.check-btn.done {
+  background: #23a377;
+  border-color: #23a377;
+  color: #fff;
+}
+
+.habit-text {
+  min-width: 0;
+}
+
+.habit-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b1e32;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-streak {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1aa57a;
+}
+
+.habit-item.todo .habit-streak {
+  color: #9da4ad;
+}
+
+.xp-badge {
+  margin-left: 10px;
+  min-width: 54px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.xp-badge.active {
+  background: #e2ddf6;
+  color: #665ad0;
+}
+
+.xp-badge.muted {
+  background: #ececed;
+  color: #b3b6bb;
+}
+
+.add-habit-wrap {
+  padding: 12px 22px 12px;
+}
+
+.add-habit-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #544abf;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bottom-nav {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: 10px 12px 12px;
+  border-top: 1px solid #e1e2e4;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #b5b6b8;
+  font-size: 13px;
+  padding: 2px 0;
+  cursor: default;
+}
+
+.tab-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.tab.active {
+  color: #4f46bb;
+}
+
+.tab-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4f46bb;
+}
+
+.empty-state {
+  text-align: center;
+  color: #8f95a0;
+  background: #efefef;
+  border: 1px dashed #d3d3d3;
+  border-radius: 14px;
+  padding: 18px 14px;
+  font-size: 15px;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding: 0;
+  }
+
+  .phone-shell {
+    width: 100%;
+    border-width: 8px;
+    border-radius: 0;
+  }
+
+  .habby-name {
+    font-size: 22px;
+  }
+
+  .habby-level-chip {
+    font-size: 12px;
+  }
+
+  .habby-xp-text {
+    font-size: 14px;
+  }
+
+  .today-section h2 {
+    font-size: 28px;
+  }
+
+  .today-date-subtext {
+    font-size: 12px;
+  }
+}
